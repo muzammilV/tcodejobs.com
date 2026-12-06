@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCodeJobs: jobs for SAP professionals, coming soon</title>
+<meta name="description" content="One home for SAP jobs worldwide. Every role links straight to the employer's apply page. Launching soon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M14 22h36M32 22v26' stroke='%23ffb454' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,WONK@9..144,600..700,0&family=Hanken+Grotesk:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --panel:#111a2e; --line:#223152; --ink:#e8ecf6; --muted:#93a0bd;
+  --amber:#ffb454; --cyan:#5cc8f2;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 50% at 50% 35%,rgba(92,200,242,.10),transparent 70%),
+             radial-gradient(40% 40% at 85% 90%,rgba(255,180,84,.08),transparent 70%)}
+.wrap{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;
+  padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;max-width:1100px;width:100%;margin:0 auto}
+.logo{font-family:var(--mono);font-weight:500;font-size:1.05rem;letter-spacing:.01em}
+.logo b{color:var(--amber);font-weight:500}
+.status{font-size:.9rem;color:var(--muted);display:flex;align-items:center;gap:.5rem}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,180,84,.6)}100%{box-shadow:0 0 0 12px rgba(255,180,84,0)}}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  max-width:820px;width:100%;margin:0 auto;padding:48px 0}
+h1{font-family:var(--display);font-variation-settings:"WONK" 0;font-feature-settings:"liga" 1;font-weight:600;font-size:clamp(2.3rem,6.6vw,4.4rem);line-height:1.05;letter-spacing:-.02em}
+.sub{margin-top:20px;color:var(--muted);font-size:clamp(1rem,2.2vw,1.2rem);line-height:1.55;max-width:34em}
+.cmd{margin-top:40px;width:100%;max-width:560px;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.45);text-align:left;overflow:hidden}
+.cmd-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.cmd-top i{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block}
+.cmd-row{display:flex;align-items:center;gap:12px;padding:16px 16px;font-family:var(--mono);font-size:1.05rem}
+.cmd-row .pfx{color:var(--cyan)}
+.cmd-row .typed{color:var(--ink);min-height:1.4em}
+.caret{display:inline-block;width:.6em;height:1.15em;background:var(--amber);vertical-align:-.18em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.results{border-top:1px solid var(--line);padding:6px 0;font-family:var(--mono);font-size:.85rem;min-height:116px}
+.results div{display:flex;justify-content:space-between;gap:12px;padding:6px 16px;color:var(--muted);
+  opacity:0;animation:rowin .4s forwards}
+.results div span:first-child{color:var(--ink)}
+@keyframes rowin{to{opacity:1}}
+.cta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-block;padding:13px 22px;border-radius:8px;font-family:var(--body);font-weight:500;font-size:1rem;
+  text-decoration:none;border:1px solid var(--line);color:var(--ink);transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.btn.primary{background:var(--amber);color:#1a1205;border-color:var(--amber);font-weight:700}
+.btn.primary:hover{background:#ffc473;border-color:#ffc473}
+.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.note{margin-top:18px;font-size:.9rem;color:var(--muted)}
+.note a{color:var(--ink)}
+.ticker{position:relative;z-index:1;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:rgba(17,26,46,.6);margin:0 -24px;padding:12px 0;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:scroll 48s linear infinite;font-family:var(--mono);font-size:.88rem;color:var(--muted)}
+.track span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-right:12px;vertical-align:1px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+footer{max-width:1100px;width:100%;margin:18px auto 0;font-size:.8rem;color:var(--muted);line-height:1.5;text-align:center}
+@media (prefers-reduced-motion:reduce){
+  .track,.dot,.caret{animation:none}
+  .results div{animation:none;opacity:1}
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <div class="logo">T<b>Code</b>Jobs</div>
+    <div class="status"><span class="dot"></span>Launching soon</div>
+  </header>
+
+  <main>
+    <h1>Every SAP job, one transaction away.</h1>
+    <p class="sub">A single home for SAP roles worldwide: all modules, contract and permanent. Each listing links straight to the employer's own apply page.</p>
+
+    <div class="cmd" role="img" aria-label="Animated search showing SAP job roles appearing">
+      <div class="cmd-top"><i></i><i></i><i></i><span>Find a role</span></div>
+      <div class="cmd-row"><span class="pfx">/n</span><span class="typed" id="typed"></span><span class="caret"></span></div>
+      <div class="results" id="results"></div>
+    </div>
+
+    <div class="cta">
+      <a class="btn primary" href="https://whatsapp.com/channel/YOUR_CHANNEL_LINK">Join the WhatsApp channel</a>
+      <a class="btn" href="https://www.linkedin.com/company/YOUR_PAGE">Follow on LinkedIn</a>
+    </div>
+    <p class="note">Daily SAP openings are already going out. Hiring? <a href="mailto:hello@tcodejobs.com">Send us your roles</a>.</p>
+  </main>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track" id="track"></div>
+  </div>
+
+  <footer>TCodeJobs is an independent site and is not affiliated with or endorsed by SAP SE. SAP and other SAP product names are trademarks of SAP SE.</footer>
+</div>
+
+<script>
+/* Command bar: types a module, then lists sample roles */
+var sets=[
+  {q:"FICO",rows:[["Finance Consultant","S/4HANA, Contract"],["Group Reporting Lead","Permanent"],["Controlling Analyst","Hybrid"]]},
+  {q:"ABAP",rows:[["Senior ABAP Developer","RAP, Fiori"],["Integration Developer","Remote"],["Technical Architect","Permanent"]]},
+  {q:"BASIS",rows:[["Basis Administrator","HANA, Cloud"],["Migration Specialist","Contract"],["Security Consultant","Permanent"]]},
+  {q:"BTP",rows:[["BTP Developer","Integration Suite"],["Datasphere Consultant","Remote"],["Solution Architect","Contract"]]},
+  {q:"JOULE",rows:[["Joule and AI Consultant","Remote"],["AI Agent Developer (BTP)","Contract"],["Generative AI Architect","Permanent"]]},
+  {q:"SUSTAINABILITY",rows:[["ESG Reporting Consultant","Contract"],["Sustainability Solution Lead","Permanent"],["Carbon Accounting Analyst","Hybrid"]]},
+  {q:"MM",rows:[["Procurement Consultant","S/4HANA"],["Warehouse Lead (EWM)","Contract"],["Supply Chain Analyst","Permanent"]]}
+];
+var typed=document.getElementById("typed"),res=document.getElementById("results");
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function loop(){
+  var i=0;
+  while(true){
+    var s=sets[i%sets.length];i++;
+    typed.textContent="";res.innerHTML="";
+    for(var c=0;c<s.q.length;c++){typed.textContent+=s.q[c];await sleep(130)}
+    await sleep(300);
+    s.rows.forEach(function(r,k){
+      var d=document.createElement("div");d.style.animationDelay=(k*0.18)+"s";
+      d.innerHTML="<span>"+r[0]+"</span><span>"+r[1]+"</span>";res.appendChild(d)
+    });
+    await sleep(2800);
+    while(typed.textContent.length){typed.textContent=typed.textContent.slice(0,-1);await sleep(60)}
+    await sleep(250);
+  }
+}
+if(reduce){typed.textContent=sets[0].q;sets[0].rows.forEach(function(r){var d=document.createElement("div");d.innerHTML="<span>"+r[0]+"</span><span>"+r[1]+"</span>";res.appendChild(d)})}
+else loop();
+
+/* Ticker */
+var roles=["Finance Consultant","ABAP Developer","S/4HANA Architect","BTP Developer","Datasphere Consultant","Basis Administrator","Procurement Consultant","Sales and Distribution Consultant","EWM Consultant","SuccessFactors Consultant","Security Consultant","Sustainability Consultant","Migration Lead","Integration Developer","Joule and AI Consultant","AI Agent Developer","ESG Reporting Consultant","Carbon Accounting Analyst"];
+var tr=document.getElementById("track");
+tr.innerHTML=roles.concat(roles).map(function(r){return "<span>"+r+"</span>"}).join("");
+
+/* Background: drifting node network */
+(function(){
+  var cv=document.getElementById("bg"),ctx=cv.getContext("2d"),W,H,pts=[],N;
+  function size(){var d=Math.min(window.devicePixelRatio||1,2);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;
+    N=Math.round(Math.min(70,innerWidth/18));pts=[];
+    for(var i=0;i<N;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35*d,vy:(Math.random()-.5)*.35*d})}
+  function draw(){
+    ctx.clearRect(0,0,W,H);var link=150*(W/innerWidth);
+    for(var i=0;i<N;i++){var p=pts[i];
+      if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+      for(var j=i+1;j<N;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<link){ctx.strokeStyle="rgba(92,200,242,"+(0.16*(1-dist/link))+")";ctx.lineWidth=1;
+          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+      ctx.fillStyle=i%9===0?"rgba(255,180,84,.8)":"rgba(147,160,189,.5)";
+      ctx.beginPath();ctx.arc(p.x,p.y,i%9===0?2.6:1.6,0,6.283);ctx.fill()}
+    if(!reduce)requestAnimationFrame(draw)}
+  size();draw();addEventListener("resize",function(){size();if(reduce)draw()});
+})();
+</script>
+</body>
+</html>
